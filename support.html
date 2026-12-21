@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Support — UniversalPULT</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="index.html">
+        <span class="logo-mark" aria-hidden="true">P</span>
+        <span>UniversalPULT</span>
+      </a>
+      <nav class="nav-links">
+        <a href="index.html"><span data-lang="en">Overview</span><span data-lang="ru">Обзор</span></a>
+        <a class="active" href="support.html"><span data-lang="en">Support</span><span data-lang="ru">Поддержка</span></a>
+        <a href="privacy.html"><span data-lang="en">Privacy</span><span data-lang="ru">Конфиденциальность</span></a>
+        <div class="lang-toggle" role="group" aria-label="Language">
+          <button type="button" id="btn-en" class="active" onclick="setLang('en')">EN</button>
+          <button type="button" id="btn-ru" onclick="setLang('ru')">RU</button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap" style="padding-top: 32px;">
+    <div class="doc" data-lang="en">
+      <h1>Support &amp; Setup Guide</h1>
+      <p>Need assistance connecting your TV? Follow the steps below or contact <a href="mailto:support@universalpult.app">support@universalpult.app</a>.</p>
+
+      <h2>1. Find Your TV&rsquo;s Local IP Address</h2>
+      <p>Ensure your iPhone/iPad and VIDAA TV are on the exact same Wi-Fi network. On your TV, open <strong>Settings &rarr; Network &rarr; Network Status</strong> (or Connection Info) and note the IPv4 address (for example <code>192.168.1.50</code>).</p>
+
+      <h2>2. Pair with PIN</h2>
+      <ul>
+        <li>Enter the IP address in UniversalPULT and keep <strong>Auto-detect protocol</strong> selected.</li>
+        <li>Tap <strong>Connect</strong> and allow <strong>Local Network</strong> access when iOS prompts you.</li>
+        <li>Enter the 4&ndash;8 digit PIN displayed on your TV screen.</li>
+      </ul>
+
+      <h2>3. Troubleshooting</h2>
+      <ul>
+        <li><strong>TV does not respond:</strong> Verify your router does not have AP/client isolation enabled, and make sure the TV is powered on (not in deep standby).</li>
+        <li><strong>Older TV models:</strong> Tap the protocol button and manually select <strong>RemoteNOW 1140</strong> or <strong>RemoteNOW Static</strong>.</li>
+        <li><strong>Certificate changed warning:</strong> This happens if another TV took the same IP via DHCP or the TV was reset. Use menu (<code>&hellip;</code>) &rarr; <strong>Forget TV</strong> after verifying the IP address.</li>
+        <li><strong>Text input:</strong> Focus an editable text field on the TV screen first, then tap <strong>Text Input</strong> in the app.</li>
+      </ul>
+    </div>
+
+    <div class="doc" data-lang="ru">
+      <h1>Поддержка и настройка</h1>
+      <p>Нужна помощь с подключением телевизора? Ознакомьтесь с инструкцией ниже или напишите на <a href="mailto:support@universalpult.app">support@universalpult.app</a>.</p>
+
+      <h2>1. Найдите локальный IP-адрес телевизора</h2>
+      <p>Убедитесь, что iPhone/iPad и телевизор VIDAA подключены к одной сети Wi-Fi. На телевизоре откройте <strong>Настройки &rarr; Сеть &rarr; Состояние сети</strong> и перепишите IPv4-адрес (например, <code>192.168.1.50</code>).</p>
+
+      <h2>2. Сопряжение по PIN</h2>
+      <ul>
+        <li>Введите IP-адрес в UniversalPULT и оставьте <strong>Автовыбор протокола</strong>.</li>
+        <li>Нажмите <strong>Подключить</strong> и разрешите доступ к <strong>Локальной сети</strong>.</li>
+        <li>Введите PIN-код с экрана телевизора.</li>
+      </ul>
+
+      <h2>3. Решение проблем</h2>
+      <ul>
+        <li><strong>ТВ не отвечает:</strong> проверьте, что на роутере отключена изоляция клиентов Wi-Fi (AP Isolation), и телевизор включён.</li>
+        <li><strong>Старые модели ТВ:</strong> выберите вручную профиль <strong>RemoteNOW 1140</strong> или <strong>RemoteNOW Static</strong>.</li>
+        <li><strong>Предупреждение о сертификате:</strong> бывает после сброса ТВ или смены IP по DHCP. Убедитесь в адресе и нажмите меню (<code>&hellip;</code>) &rarr; <strong>Забыть телевизор</strong>.</li>
+        <li><strong>Ввод текста:</strong> сначала выберите текстовое поле на экране телевизора, затем нажмите <strong>Ввод текста</strong> в пульте.</li>
+      </ul>
+    </div>
+  </main>
+
+  <footer>
+    <div class="wrap footer-row">
+      <span>&copy; 2026 UniversalPULT</span>
+      <span>
+        <a href="index.html"><span data-lang="en">Overview</span><span data-lang="ru">Обзор</span></a>
+        &middot;
+        <a href="privacy.html"><span data-lang="en">Privacy Policy</span><span data-lang="ru">Конфиденциальность</span></a>
+      </span>
+    </div>
+  </footer>
+
+  <script>
+    function setLang(lang) {
+      document.body.classList.toggle('ru', lang === 'ru');
+      document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+      document.getElementById('btn-ru').classList.toggle('active', lang === 'ru');
+      document.documentElement.lang = lang;
+      try { localStorage.setItem('pult_site_lang', lang); } catch (e) {}
+    }
+    (function () {
+      try {
+        var saved = localStorage.getItem('pult_site_lang');
+        if (saved === 'ru' || (!saved && (navigator.language || '').toLowerCase().startsWith('ru'))) setLang('ru');
+      } catch (e) {}
+    })();
+  </script>
+</body>
+</html>

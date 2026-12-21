@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>UniversalPULT — Wi-Fi Remote for VIDAA TVs</title>
+  <meta name="description" content="Independent Wi-Fi remote control for VIDAA Smart TVs on iPhone and iPad. Works strictly over your local network with zero tracking.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="index.html">
+        <span class="logo-mark" aria-hidden="true">P</span>
+        <span>UniversalPULT</span>
+      </a>
+      <nav class="nav-links">
+        <a class="active" href="index.html"><span data-lang="en">Overview</span><span data-lang="ru">Обзор</span></a>
+        <a href="support.html"><span data-lang="en">Support</span><span data-lang="ru">Поддержка</span></a>
+        <a href="privacy.html"><span data-lang="en">Privacy</span><span data-lang="ru">Конфиденциальность</span></a>
+        <div class="lang-toggle" role="group" aria-label="Language">
+          <button type="button" id="btn-en" class="active" onclick="setLang('en')">EN</button>
+          <button type="button" id="btn-ru" onclick="setLang('ru')">RU</button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="hero">
+      <div class="wrap">
+        <span class="pill">iPhone &middot; iPad &middot; Local Wi-Fi</span>
+        <h1 data-lang="en">Simple Wi-Fi remote for your VIDAA Smart TV.</h1>
+        <h1 data-lang="ru">Удобный Wi-Fi пульт для телевизоров VIDAA.</h1>
+        <p class="lead" data-lang="en">
+          Connect directly over your home Wi-Fi network — no accounts, no cloud servers, and no ads. Control navigation, volume, channels, inputs, installed TV apps, and text entry from your iPhone or iPad.
+        </p>
+        <p class="lead" data-lang="ru">
+          Прямое подключение по домашнему Wi-Fi — без аккаунтов, облачных серверов и рекламы. Управляйте навигацией, громкостью, каналами, входами, приложениями и вводом текста с iPhone или iPad.
+        </p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="support.html"><span data-lang="en">Setup Guide &amp; Support</span><span data-lang="ru">Настройка и поддержка</span></a>
+          <a class="btn" href="privacy.html"><span data-lang="en">Privacy Policy</span><span data-lang="ru">Политика конфиденциальности</span></a>
+        </div>
+      </div>
+    </div>
+
+    <section class="wrap">
+      <div class="grid">
+        <div class="card">
+          <h3 data-lang="en">Direct Local Control</h3>
+          <h3 data-lang="ru">Только локальная сеть</h3>
+          <p data-lang="en">Communicates exclusively with private IPv4 addresses on your Wi-Fi network (RFC 1918 / link-local). Nothing leaves your home.</p>
+          <p data-lang="ru">Работает только с локальными IPv4-адресами вашей сети Wi-Fi. Никакие данные не уходят в интернет.</p>
+        </div>
+        <div class="card">
+          <h3 data-lang="en">PIN Pairing &amp; Keychain</h3>
+          <h3 data-lang="ru">PIN и Keychain</h3>
+          <p data-lang="en">Securely pairs with the PIN shown on your TV and remembers the pairing token inside Apple Keychain for instant reconnects.</p>
+          <p data-lang="ru">Сопряжение по PIN с экрана телевизора с сохранением токена в Apple Keychain для быстрого повторного подключения.</p>
+        </div>
+        <div class="card">
+          <h3 data-lang="en">Apps, Inputs &amp; Text</h3>
+          <h3 data-lang="ru">Приложения, входы и текст</h3>
+          <p data-lang="en">Switch HDMI inputs, launch apps reported by your TV, enter text into search fields, and choose RemoteNOW compatibility for older sets.</p>
+          <p data-lang="ru">Переключайте входы, запускайте приложения с ТВ, вводите текст в поля поиска и выбирайте профиль RemoteNOW для старых моделей.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap">
+      <div class="disclaimer">
+        <span data-lang="en"><strong>Disclaimer:</strong> UniversalPULT is an independent third-party utility designed for compatibility with VIDAA-based Smart TVs. It is not affiliated with, endorsed by, or sponsored by Hisense or VIDAA. Includes open-source protocol logic licensed under the MIT License (<code>vidaa-control</code>).</span>
+        <span data-lang="ru"><strong>Отказ от ответственности:</strong> UniversalPULT — независимая утилита, совместимая с телевизорами на платформе VIDAA. Приложение не связано с Hisense или VIDAA и не является их официальным продуктом. В проекте использованы открытые наработки под лицензией MIT (<code>vidaa-control</code>).</span>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-row">
+      <span>&copy; 2026 UniversalPULT</span>
+      <span>
+        <a href="support.html"><span data-lang="en">Support</span><span data-lang="ru">Поддержка</span></a>
+        &middot;
+        <a href="privacy.html"><span data-lang="en">Privacy Policy</span><span data-lang="ru">Конфиденциальность</span></a>
+      </span>
+    </div>
+  </footer>
+
+  <script>
+    function setLang(lang) {
+      document.body.classList.toggle('ru', lang === 'ru');
+      document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+      document.getElementById('btn-ru').classList.toggle('active', lang === 'ru');
+      document.documentElement.lang = lang;
+      try { localStorage.setItem('pult_site_lang', lang); } catch (e) {}
+    }
+    (function () {
+      try {
+        var saved = localStorage.getItem('pult_site_lang');
+        if (saved === 'ru' || (!saved && (navigator.language || '').toLowerCase().startsWith('ru'))) setLang('ru');
+      } catch (e) {}
+    })();
+  </script>
+</body>
+</html>

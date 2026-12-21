@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Privacy Policy — UniversalPULT</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="index.html">
+        <span class="logo-mark" aria-hidden="true">P</span>
+        <span>UniversalPULT</span>
+      </a>
+      <nav class="nav-links">
+        <a href="index.html"><span data-lang="en">Overview</span><span data-lang="ru">Обзор</span></a>
+        <a href="support.html"><span data-lang="en">Support</span><span data-lang="ru">Поддержка</span></a>
+        <a class="active" href="privacy.html"><span data-lang="en">Privacy</span><span data-lang="ru">Конфиденциальность</span></a>
+        <div class="lang-toggle" role="group" aria-label="Language">
+          <button type="button" id="btn-en" class="active" onclick="setLang('en')">EN</button>
+          <button type="button" id="btn-ru" onclick="setLang('ru')">RU</button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap" style="padding-top: 32px;">
+    <div class="doc" data-lang="en">
+      <span class="badge-ok">Data Not Collected</span>
+      <h1>Privacy Policy</h1>
+      <p><strong>Effective date:</strong> December 21, 2026</p>
+
+      <h2>1. Summary</h2>
+      <p>UniversalPULT operates completely on your local Wi-Fi network. We do not collect, transmit, store, sell, or share any personal data on external servers.</p>
+
+      <h2>2. Local Network Communication</h2>
+      <p>The app communicates exclusively with the local IPv4 address of your TV (<code>10.0.0.0/8</code>, <code>172.16.0.0/12</code>, <code>192.168.0.0/16</code>, or <code>169.254.0.0/16</code>) using TLS over port <code>36669</code> and local device description XML on port <code>18400</code>/<code>38400</code>. iOS requests Local Network permission solely for this purpose.</p>
+
+      <h2>3. Data Stored Locally on Your Device</h2>
+      <ul>
+        <li><strong>Preferences (<code>UserDefaults</code>):</strong> Last TV IP address, selected protocol profile, detected protocol/brand metadata, generated client identifier, and pinned TV TLS certificate fingerprint.</li>
+        <li><strong>Pairing token (<code>Apple Keychain</code>):</strong> Temporary authentication token returned by your TV after PIN pairing, accessible only on this device.</li>
+      </ul>
+
+      <h2>4. Analytics, Ads &amp; Tracking</h2>
+      <p>UniversalPULT contains no third-party analytics, advertising, or tracking SDKs.</p>
+
+      <h2>5. Deleting Saved Data</h2>
+      <p>Tap the menu button (<code>&hellip;</code>) &rarr; <strong>Forget TV</strong> to immediately clear all saved settings and the Keychain pairing token for that TV, or uninstall the app.</p>
+
+      <h2>6. Open-Source Attribution</h2>
+      <p>Protocol implementation incorporates components licensed under the MIT License (<code>vidaa-control</code>, Copyright &copy; 2025 Tom Babolewski).</p>
+
+      <h2>7. Contact</h2>
+      <p>For privacy questions, contact <a href="mailto:support@universalpult.app">support@universalpult.app</a>.</p>
+    </div>
+
+    <div class="doc" data-lang="ru">
+      <span class="badge-ok">Данные не собираются</span>
+      <h1>Политика конфиденциальности</h1>
+      <p><strong>Дата вступления в силу:</strong> 21 декабря 2026 г.</p>
+
+      <h2>1. Кратко</h2>
+      <p>UniversalPULT работает исключительно в вашей локальной сети Wi-Fi. Мы не собираем, не передаём, не храним и не продаём личные данные на внешних серверах.</p>
+
+      <h2>2. Сетевое взаимодействие</h2>
+      <p>Приложение соединяется только с локальным IPv4-адресом вашего телевизора (<code>10.0.0.0/8</code>, <code>172.16.0.0/12</code>, <code>192.168.0.0/16</code>, <code>169.254.0.0/16</code>) по TLS (порт <code>36669</code>) и с описанием устройства (порты <code>18400</code>/<code>38400</code>). Разрешение «Локальная сеть» нужно только для этого.</p>
+
+      <h2>3. Локальное хранилище на устройстве</h2>
+      <ul>
+        <li><strong>Настройки (<code>UserDefaults</code>):</strong> последний IP телевизора, выбранный профиль протокола, версия протокола/бренд, локальный идентификатор и отпечаток сертификата ТВ.</li>
+        <li><strong>Токен сопряжения (<code>Apple Keychain</code>):</strong> токен, который возвращает телевизор после ввода PIN, доступен только на данном устройстве.</li>
+      </ul>
+
+      <h2>4. Аналитика и реклама</h2>
+      <p>В приложении нет сторонних SDK аналитики, рекламы или трекинга.</p>
+
+      <h2>5. Удаление данных</h2>
+      <p>Откройте меню (<code>&hellip;</code>) &rarr; <strong>Забыть телевизор</strong>, чтобы сразу удалить все сохранённые настройки и токен из Keychain, либо удалите приложение.</p>
+
+      <h2>6. Лицензии</h2>
+      <p>Реализация протокола использует компоненты под лицензией MIT (<code>vidaa-control</code>, Copyright &copy; 2025 Tom Babolewski).</p>
+
+      <h2>7. Контакты</h2>
+      <p>По вопросам приватности пишите на <a href="mailto:support@universalpult.app">support@universalpult.app</a>.</p>
+    </div>
+  </main>
+
+  <footer>
+    <div class="wrap footer-row">
+      <span>&copy; 2026 UniversalPULT</span>
+      <span>
+        <a href="index.html"><span data-lang="en">Overview</span><span data-lang="ru">Обзор</span></a>
+        &middot;
+        <a href="support.html"><span data-lang="en">Support</span><span data-lang="ru">Поддержка</span></a>
+      </span>
+    </div>
+  </footer>
+
+  <script>
+    function setLang(lang) {
+      document.body.classList.toggle('ru', lang === 'ru');
+      document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+      document.getElementById('btn-ru').classList.toggle('active', lang === 'ru');
+      document.documentElement.lang = lang;
+      try { localStorage.setItem('pult_site_lang', lang); } catch (e) {}
+    }
+    (function () {
+      try {
+        var saved = localStorage.getItem('pult_site_lang');
+        if (saved === 'ru' || (!saved && (navigator.language || '').toLowerCase().startsWith('ru'))) setLang('ru');
+      } catch (e) {}
+    })();
+  </script>
+</body>
+</html>
